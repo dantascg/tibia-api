@@ -1,0 +1,30 @@
+<h1>Informações de personagem</h1>
+
+    <form method="get">
+        <label for = "charname" > Nome do personagem </label><br>
+        <input type="text" name="charname">
+        <button>Enviar</button>
+    </form>
+    {% if dados %}
+        {% if dados.information.status.http_code == 200 %}
+        <div class="lista">
+            <div id="item1">• {{dados.character.character.name}}</div>
+            <div id="item2">• {{dados.character.character.level}}</div>
+            <div id="item3">• {{dados.character.character.vocation}}</div>
+            <div id="item4">• {{dados.character.character.world}}</div>
+            <div id="item5">• {{dados.character.character.guild.name}}, Rank: {{dados.character.character.guild.rank}}
+            </div>
+        </div>
+        {% else %}
+            <div id="error">{{dados.information.status.http_code}}</div>
+            <div id="error">{{dados.information.status.message}}</div>
+        {% endif %}
+    {% endif %}
+   
+
+<style>
+.lista{
+    display: flex;
+    flex-direction: column;
+}
+</style>
